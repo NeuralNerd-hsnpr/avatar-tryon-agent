@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avatar-tryon-agent"
+version = "0.3.0"
+description = "Agentic catalog try-on: dress flat-lay products on consented models, QA every garment, repair or escalate."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26",
+  "opencv-python-headless>=4.9",
+  "pillow>=10",
+  "scikit-image>=0.22",
+  "scipy>=1.11",
+  "pandas>=2.1",
+  "pyyaml>=6",
+  "langgraph>=0.2",
+  "langchain>=1.0",
+  "langchain-core>=1.0",
+  "langchain-huggingface>=0.3",
+]
+
+[project.optional-dependencies]
+gpu = ["torch>=2.2", "diffusers>=0.30", "transformers>=4.44", "accelerate>=0.33", "huggingface_hub>=0.25"]
+dev = ["pytest>=8", "ruff>=0.5", "nbformat>=5.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/tryon/report.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::UserWarning"]

@@ -1,0 +1,36 @@
+# Free, open-weight models only. No paid API keys.
+models:
+  tryon: franciszzj/Leffa                                   # virtual try-on (SD 1.5 inpainting backbone), ~10 GB VRAM
+  scene_inpaint: diffusers/stable-diffusion-xl-1.0-inpainting-0.1   # SDXL background / scene inpainting
+  garment_segmenter: mattmdjaga/segformer_b2_clothes        # clothes / face / skin labels
+  chat_llm: Qwen/Qwen2.5-7B-Instruct                        # HF Inference with a free token, or Ollama locally
+
+generation:
+  candidates: 2            # seeds per call
+  seeds: [11, 22, 33, 44, 55, 66]
+  steps: 30
+  guidance: 2.5
+  detail_steps: 50         # used by the raise_detail repair
+  detail_guidance: 3.0
+  width: 768
+  height: 1024
+
+scene:
+  steps: 30
+  guidance: 7.0
+  strength: 0.99
+  negative: people, text, watermark, clutter, distorted
+
+thresholds:
+  # Defaults until calibrated on merchandiser labels (scripts/calibrate.py). Recorded in every run manifest.
+  colour_de_max: 5.0           # CIEDE2000 on mean garment colour
+  texture_chi2_max: 0.35       # LBP histogram distance
+  print_match_min: 0.35        # share of artwork detail kept; only when the product has a print
+  length_err_max: 0.07         # fraction of body height
+  face_ssim_min: 0.85
+  outside_change_max: 0.06
+  bleed_max: 0.03
+
+policy:
+  max_calls: 3                 # generation calls per job (first try + 2 repairs)
+  repairs: [colour_correct, fix_category, raise_detail, new_seeds]

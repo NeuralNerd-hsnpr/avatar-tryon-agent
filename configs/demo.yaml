@@ -1,0 +1,16 @@
+# CPU demo profile: simulated try-on, synthetic catalog. Same QA, policy, agent and report as production.
+extends: default.yaml
+
+generation:
+  candidates: 2
+  width: 256
+  height: 384
+
+thresholds:              # colour from `scripts/calibrate.py --demo`; the others from defect-injection probes
+  colour_de_max: 2.5
+  texture_chi2_max: 0.40
+  print_match_min: 0.08
+  length_err_max: 0.07
+  face_ssim_min: 0.85
+  outside_change_max: 0.06
+  bleed_max: 0.03
