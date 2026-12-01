@@ -6,7 +6,6 @@ __pycache__/
 runs/
 exports/
 reports/*.html
-!reports/demo_report.html
 .ipynb_checkpoints/
 .pytest_cache/
 .ruff_cache/
@@ -15,3 +14,4 @@ Leffa/
 *.ckpt
 *.pth
 *.pkl
+docs/img/

@@ -2,9 +2,6 @@
 
 **Catalog try-on with a QA agent.** Upload flat-lay product photos and the agent dresses them onto your consented in-house models. Every garment is checked for colour, pattern and print, length, bleed and changes to the model. It fixes what it can and sends the rest to a merchandiser, so no image reaches the shop unchecked.
 
-![catalog demo](docs/img/catalog_demo.png)
-*Columns: product flat-lay · model · first try · final. Demo profile (synthetic catalog, CPU simulator); see [Profiles](#profiles).*
-
 ---
 
 ## Why this exists
@@ -83,7 +80,7 @@ Agent minus single shot, good images shipped: **+0.67** (95% CI +0.42 to +0.92, 
 ```bash
 pip install -e ".[dev]"
 pytest -q                          # 21 tests, CPU, no downloads, ~20 s
-python scripts/run_demo.py         # -> reports/demo_report.html
+python scripts/run_demo.py         # -> reports/demo_report.html (written locally, not committed)
 python scripts/calibrate.py --demo
 ```
 

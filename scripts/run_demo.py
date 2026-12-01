@@ -1,6 +1,6 @@
 """End-to-end demo on CPU: a 12-SKU synthetic catalog through the try-on agent, plus a variant comparison.
 
-    python scripts/run_demo.py            # -> reports/demo_report.html, docs/img/catalog_demo.png
+    python scripts/run_demo.py            # -> reports/demo_report.html (local only, not committed)
 """
 
 from __future__ import annotations
@@ -16,9 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 warnings.filterwarnings("ignore", category=UserWarning)
 
-import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from PIL import Image  # noqa: E402
 
 from tryon.agent.graph import TryOnAgent, job_key, save_result  # noqa: E402
 from tryon.config import load_config  # noqa: E402
@@ -91,13 +89,6 @@ def main() -> None:
     html = build_report("Catalog try-on: agent run", rows, manifest,
                         {"Pipeline variants (same SKUs, same seeds)": summ, "Repairs used": rep}, notes, demo=True)
     out = write(html, args.out)
-
-    strip = []
-    for r in rows[:4]:
-        tiles = [r.product, r.model, r.panels[0].image, r.panels[1].image]
-        strip.append(np.concatenate([np.pad(t, ((4, 4), (4, 4), (0, 0)), constant_values=255) for t in tiles], 1))
-    (ROOT / "docs" / "img").mkdir(parents=True, exist_ok=True)
-    Image.fromarray(np.concatenate(strip, 0)).save(ROOT / "docs" / "img" / "catalog_demo.png")
 
     print(summ.to_string(index=False))
     print(rep.to_string(index=False))
